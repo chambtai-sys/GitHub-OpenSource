@@ -1,0 +1,15 @@
+{
+  "name": "github-opensource",
+  "version": "0.1.0",
+  "private": true,
+  "description": "An open-source GitHub-style collaboration platform.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -11,7 +11,31 @@ An open-source GitHub-style platform for hosting, reviewing, and collaborating o
 
 ## Status
 
-This project is in its initial setup phase. The repository is public and licensed under the MIT License.
+This project includes a working MVP with repository, issue, and pull-request pages backed by SQLite.
+The repository is public and licensed under the MIT License.
+
+## Run locally
+
+Requires Node.js 22 or newer.
+
+```bash
+npm start
+```
+
+Open `http://localhost:3000`.
+
+## Run with Docker
+
+```bash
+docker build -t github-opensource .
+docker run --rm -p 3000:3000 github-opensource
+```
+
+## Test
+
+```bash
+npm test
+```
 
 ## Contributing
 

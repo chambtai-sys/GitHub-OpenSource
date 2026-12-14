@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>GitHub-OpenSource</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="GitHub-OpenSource home">
+        <span class="brand-mark" aria-hidden="true">G</span>
+        <span>GitHub-OpenSource</span>
+      </a>
+      <button id="new-repository" class="button primary" type="button">New repository</button>
+    </header>
+
+    <main class="layout">
+      <aside>
+        <h1>Repositories</h1>
+        <div id="repository-list" class="repository-list"></div>
+      </aside>
+
+      <section class="workspace">
+        <div id="empty-state" class="empty-state">
+          <p>Create or select a repository to get started.</p>
+        </div>
+
+        <div id="repository-view" hidden>
+          <div class="repository-header">
+            <div>
+              <p class="owner">chambtai-sys /</p>
+              <h2 id="repository-name"></h2>
+              <p id="repository-description"></p>
+            </div>
+            <span id="repository-visibility" class="badge"></span>
+          </div>
+
+          <nav class="tabs" aria-label="Repository sections">
+            <button class="tab active" data-tab="issues" type="button">Issues</button>
+            <button class="tab" data-tab="pulls" type="button">Pull requests</button>
+          </nav>
+
+          <section id="issues-panel" class="panel">
+            <div class="panel-header">
+              <h3>Issues</h3>
+              <button id="new-issue" class="button" type="button">New issue</button>
+            </div>
+            <div id="issues-list" class="item-list"></div>
+          </section>
+
+          <section id="pulls-panel" class="panel" hidden>
+            <div class="panel-header">
+              <h3>Pull requests</h3>
+              <button id="new-pull" class="button" type="button">New pull request</button>
+            </div>
+            <div id="pulls-list" class="item-list"></div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="create-dialog">
+      <form id="create-form" method="dialog">
+        <div class="dialog-header">
+          <h2 id="dialog-title">Create repository</h2>
+          <button class="close" value="cancel" aria-label="Close" type="submit">×</button>
+        </div>
+        <div id="repository-fields">
+          <label>Repository name<input name="name" required pattern="[A-Za-z0-9][A-Za-z0-9._-]{0,99}"></label>
+          <label>Description<textarea name="description" rows="3"></textarea></label>
+          <label>Visibility
+            <select name="visibility">
+              <option value="public">Public</option>
+              <option value="private">Private</option>
+            </select>
+          </label>
+        </div>
+        <div id="issue-fields" hidden>
+          <label>Title<input name="title"></label>
+          <label>Body<textarea name="body" rows="5"></textarea></label>
+        </div>
+        <div id="pull-fields" hidden>
+          <label>Title<input name="pullTitle"></label>
+          <label>Source branch<input name="source_branch" value="feature"></label>
+          <label>Target branch<input name="target_branch" value="main"></label>
+          <label>Description<textarea name="pullBody" rows="4"></textarea></label>
+        </div>
+        <button id="dialog-submit" class="button primary" value="default" type="submit">Create</button>
+      </form>
+    </dialog>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
